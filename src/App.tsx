@@ -1,12 +1,13 @@
 import { useState, useCallback, useEffect } from 'react';
-import { BookOpen, Bone } from 'lucide-react';
+import { BookOpen, Bone, Droplets } from 'lucide-react';
 import { Dashboard } from '@/pages/Dashboard';
 import { ModuleDetail } from '@/pages/ModuleDetailV4';
 import { SkeletonPageV7 } from '@/pages/SkeletonPageV7';
 import { modules } from '@/data';
 import type { LearningResult } from '@/types';
 
-type Page = 'dashboard' | 'module' | 'skeleton';
+import DiabetesPage from '@/pages/DiabetesPage';
+type Page = 'dashboard' | 'module' | 'skeleton' | 'diabetes';
 
 interface AppState {
   page: Page;
@@ -15,7 +16,7 @@ interface AppState {
 
 function App() {
   const [state, setState] = useState<AppState>(() => ({
-    page: window.location.hash === '#skelett' ? 'skeleton' : 'dashboard',
+    page: window.location.hash === '#diabetes' ? 'diabetes' : window.location.hash === '#skelett' ? 'skeleton' : 'dashboard',
     activeModuleId: null,
   }));
 
@@ -53,7 +54,7 @@ function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      if (window.location.hash === '#skelett') {
+      if (window.location.hash === '#diabetes') { setState({ page: 'diabetes', activeModuleId: null }); } else if (window.location.hash === '#skelett') {
         setState({ page: 'skeleton', activeModuleId: null });
       }
     };
@@ -98,13 +99,15 @@ function App() {
     : null;
 
   const skeletonActive = state.page === 'skeleton';
+  const diabetesActive = state.page === 'diabetes';
+  const openDiabetes = () => { window.location.hash = 'diabetes'; setState({ page: 'diabetes', activeModuleId: null }); window.scrollTo(0,0); };
 
   return (
     <div className="min-h-screen bg-[#F4F7F9]">
       <div className="fixed top-2 left-1/2 -translate-x-1/2 z-[80] hidden sm:flex items-center gap-1 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-xl p-1 shadow-lg shadow-slate-900/10">
         <button
           onClick={handleBackToDashboard}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-black transition-colors ${!skeletonActive ? 'bg-teal-600 text-white' : 'text-slate-500 hover:bg-slate-100'}`}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-black transition-colors ${!skeletonActive && !diabetesActive ? 'bg-teal-600 text-white' : 'text-slate-500 hover:bg-slate-100'}`}
         >
           <BookOpen className="w-4 h-4" /> Lernfelder
         </button>
@@ -114,12 +117,13 @@ function App() {
         >
           <Bone className="w-4 h-4" /> Skelett
         </button>
+        <button onClick={openDiabetes} className={`inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-black ${diabetesActive ? "bg-teal-700 text-white" : "text-slate-500 hover:bg-slate-100"}`}><Droplets className="w-4 h-4" /> Diabetes</button>
       </div>
 
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[80] sm:hidden flex items-center gap-1 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-xl p-1.5 shadow-xl shadow-slate-900/15">
         <button
           onClick={handleBackToDashboard}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-colors ${!skeletonActive ? 'bg-teal-600 text-white' : 'text-slate-500'}`}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-colors ${!skeletonActive && !diabetesActive ? 'bg-teal-600 text-white' : 'text-slate-500'}`}
         >
           <BookOpen className="w-4 h-4" /> Lernfelder
         </button>
@@ -129,8 +133,10 @@ function App() {
         >
           <Bone className="w-4 h-4" /> Skelett
         </button>
+        <button onClick={openDiabetes} className={`inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-black ${diabetesActive ? "bg-teal-700 text-white" : "text-slate-500 hover:bg-slate-100"}`}><Droplets className="w-4 h-4" /> Diabetes</button>
       </div>
 
+      {state.page === 'diabetes' && <DiabetesPage onBack={handleBackToDashboard} />}
       {state.page === 'dashboard' && (
         <Dashboard
           modules={modules}
