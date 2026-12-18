@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { BookOpen, Bone, Droplets } from 'lucide-react';
+import { BookOpen, Bone, Droplets, ClipboardCheck } from 'lucide-react';
 import { Dashboard } from '@/pages/Dashboard';
 import { ModuleDetail } from '@/pages/ModuleDetailV4';
 import { SkeletonPageV7 } from '@/pages/SkeletonPageV7';
@@ -118,22 +118,24 @@ function App() {
           <Bone className="w-4 h-4" /> Skelett
         </button>
         <button onClick={openDiabetes} className={`inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-black ${diabetesActive ? "bg-teal-700 text-white" : "text-slate-500 hover:bg-slate-100"}`}><Droplets className="w-4 h-4" /> Diabetes</button>
+        <a href={`${import.meta.env.BASE_URL}orthopaedietechnik.html`} className="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-black text-slate-500 hover:bg-teal-50 hover:text-teal-700"><ClipboardCheck className="w-4 h-4" /> Ortho GP1</a>
       </div>
 
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[80] sm:hidden flex items-center gap-1 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-xl p-1.5 shadow-xl shadow-slate-900/15">
         <button
           onClick={handleBackToDashboard}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-colors ${!skeletonActive && !diabetesActive ? 'bg-teal-600 text-white' : 'text-slate-500'}`}
+          className={`inline-flex items-center gap-2 rounded-xl px-2 py-2.5 text-xs font-black transition-colors ${!skeletonActive && !diabetesActive ? 'bg-teal-600 text-white' : 'text-slate-500'}`}
         >
           <BookOpen className="w-4 h-4" /> Lernfelder
         </button>
         <button
           onClick={handleOpenSkeleton}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-colors ${skeletonActive ? 'bg-amber-500 text-white' : 'text-slate-500'}`}
+          className={`inline-flex items-center gap-2 rounded-xl px-2 py-2.5 text-xs font-black transition-colors ${skeletonActive ? 'bg-amber-500 text-white' : 'text-slate-500'}`}
         >
           <Bone className="w-4 h-4" /> Skelett
         </button>
-        <button onClick={openDiabetes} className={`inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-black ${diabetesActive ? "bg-teal-700 text-white" : "text-slate-500 hover:bg-slate-100"}`}><Droplets className="w-4 h-4" /> Diabetes</button>
+        <button onClick={openDiabetes} className={`inline-flex items-center gap-1 rounded-xl px-2 py-2 text-xs font-black ${diabetesActive ? "bg-teal-700 text-white" : "text-slate-500 hover:bg-slate-100"}`}><Droplets className="w-4 h-4" /> Diabetes</button>
+        <a href={`${import.meta.env.BASE_URL}orthopaedietechnik.html`} className="inline-flex items-center gap-1 rounded-xl px-2 py-2 text-xs font-black whitespace-nowrap text-slate-500 hover:bg-teal-50"><ClipboardCheck className="w-4 h-4" /> Ortho GP1</a>
       </div>
 
       {state.page === 'diabetes' && <DiabetesPage onBack={handleBackToDashboard} />}
